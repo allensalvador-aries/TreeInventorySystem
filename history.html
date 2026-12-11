@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History - Tree inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1>Tree inventory</h1>
+    <nav><a href="dashboard.html">Dashboard</a><a href="trees.html">Trees</a><a href="admin.html">Admin</a><a href="history.html" aria-current="page">History</a></nav></div>
+  <div><span id="who"></span> <button class="ghost" id="logout">Log out</button></div>
+</header>
+<main class="wrap wide">
+  <section class="maptools">
+    <select id="fTable" aria-label="Record type">
+      <option value="">All records</option><option value="trees">Trees</option><option value="species">Species</option><option value="plots">Plots</option>
+    </select>
+    <select id="fAction" aria-label="Action">
+      <option value="">All actions</option><option value="INSERT">Added</option><option value="UPDATE">Edited</option><option value="DELETE">Deleted</option>
+    </select>
+  </section>
+  <p id="count"></p>
+  <p id="err" role="alert"></p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th>Details</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <label>Rows per page <select id="pageSize"><option>10</option><option>20</option><option>50</option></select></label>
+    <div><button class="ghost" id="prevBtn">Previous</button><span id="pageInfo"></span><button class="ghost" id="nextBtn">Next</button></div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

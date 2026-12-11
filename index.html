@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in - Tree inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+<div class="hero">
+  <section>
+    <p class="eyebrow">Tree inventory system</p>
+    <h1>Know every tree in your forest.</h1>
+    <p class="lead">Record, monitor, and map the trees in your plots, from species and size to health and origin.</p>
+    <ul class="points">
+      <li><strong>Record</strong><span>Species, size, and health for every tree</span></li>
+      <li><strong>Monitor</strong><span>Dashboards that show how your stand is doing</span></li>
+      <li><strong>Map</strong><span>See where each species can grow</span></li>
+    </ul>
+  </section>
+  <main class="card">
+    <h2 id="cardTitle">Welcome back</h2>
+    <p class="sub" id="cardSub">Sign in to manage your tree records.</p>
+    <form id="authForm">
+      <label id="nameRow" hidden>Full name<input id="fullName" autocomplete="name"></label>
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label id="passRow">Password<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <p class="forgot" id="forgotRow"><a href="#" id="forgotLink">Forgot password?</a></p>
+      <p id="msg" role="alert"></p>
+      <button id="submitBtn">Sign in</button>
+    </form>
+    <p class="switch"><span id="switchText">New here?</span> <a href="#" id="switchLink">Create an account</a></p>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

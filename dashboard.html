@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard - Tree inventory</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><h1>Tree inventory</h1>
+    <nav><a href="dashboard.html" aria-current="page">Dashboard</a><a href="trees.html">Trees</a><a href="admin.html" id="adminLink" hidden>Admin</a><a href="history.html" id="historyLink" hidden>History</a></nav></div>
+  <div><span id="who"></span> <button class="ghost" id="logout">Log out</button></div>
+</header>
+<main class="wrap wide">
+  <p id="err" role="alert"></p>
+  <div class="dash">
+    <div class="dashleft">
+      <section class="stats">
+        <div class="stat"><span id="total">-</span><p>Trees recorded</p></div>
+        <div class="stat"><span id="speciesCount">-</span><p>Species</p></div>
+        <div class="stat"><span id="pctHealthy">-</span><p>Healthy</p></div>
+      </section>
+      <section class="panel"><h2>Trees per species</h2><div class="chartbox tall"><canvas id="speciesChart"></canvas></div></section>
+      <section class="panel"><h2>Health status</h2><div class="chartbox"><canvas id="healthChart"></canvas></div></section>
+    </div>
+    <div class="dashright">
+      <section class="panel">
+        <h2>Species range map</h2>
+        <div class="maptools">
+          <select id="mSpecies" aria-label="Species"><option value="">All species</option></select>
+          <select id="mOrigin" aria-label="Origin"><option value="">All origins</option><option value="native">native</option><option value="non-native">non-native</option></select>
+        </div>
+        <p class="note">Circles show the approximate regions where a species can occur, including planted areas. This is general reference information, not survey data. Click a circle to see its species.</p>
+        <p id="mapErr" role="alert"></p>
+        <div id="map"></div>
+      </section>
+      <section class="panel">
+        <h2 id="listTitle">Species shown</h2>
+        <ul id="list" class="specieslist"></ul>
+        <div class="pager"><label>Per page <select id="listSize"><option>5</option><option>10</option><option>25</option></select></label>
+          <div><button class="ghost" id="lPrev">Previous</button><span id="lPageInfo"></span><button class="ghost" id="lNext">Next</button></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

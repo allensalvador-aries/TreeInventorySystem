@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset password - Tree inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth">
+<div class="hero single">
+  <main class="card">
+    <h2>Choose a new password</h2>
+    <p class="sub">Enter a new password for your account.</p>
+    <p id="status">Checking your reset link...</p>
+    <form id="resetForm" hidden>
+      <label>New password<input id="newPass" type="password" minlength="6" required autocomplete="new-password"></label>
+      <label>Confirm new password<input id="confirmPass" type="password" minlength="6" required autocomplete="new-password"></label>
+      <p id="msg" role="alert"></p>
+      <button>Update password</button>
+    </form>
+    <p class="switch"><a href="index.html">Back to sign in</a></p>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/reset.js"></script>
+</body>
+</html>
