@@ -1,3 +1,5 @@
+// Login page (index.html): sign in, create account and request a password reset.
+
 const $ = id => document.getElementById(id);
 const SETUP_MSG = 'Setup problem: check SUPABASE_URL and SUPABASE_KEY in js/supabase.js, then reload.';
 
@@ -7,6 +9,8 @@ if (location.hash.includes('type=recovery')) location.replace('reset.html' + loc
 let mode = 'signin'; // 'signin' | 'signup' | 'forgot'
 
 // Attach the handlers first so the links and form always respond, even if Supabase is misconfigured.
+// setMode: switches the one login form between 'signin', 'signup' and 'forgot'
+// by showing or hiding fields and changing the headings and button text.
 function setMode(m) {
   mode = m;
   const signup = m === 'signup', forgot = m === 'forgot';
@@ -29,6 +33,8 @@ setMode('signin');
 $('switchLink').onclick = e => { e.preventDefault(); setMode(mode === 'signin' ? 'signup' : 'signin'); };
 $('forgotLink').onclick = e => { e.preventDefault(); setMode('forgot'); };
 
+// Form submit: sends a reset link, creates an account or signs in, depending on the mode.
+// Errors are shown under the form; a successful login opens trees.html.
 $('authForm').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim(), password = $('password').value;

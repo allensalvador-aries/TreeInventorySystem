@@ -1,7 +1,10 @@
+// Reset page (reset.html): lets a user choose a new password from the emailed link.
+
 const $ = id => document.getElementById(id);
 let ready = false;
 
 // Supabase signs the user in temporarily when they open the emailed link and fires this event.
+// Shows the new-password form once Supabase confirms the reset link.
 db.auth.onAuthStateChange(event => {
   if (event === 'PASSWORD_RECOVERY') {
     ready = true;
@@ -10,6 +13,7 @@ db.auth.onAuthStateChange(event => {
   }
 });
 
+// If the link is not confirmed within 3 seconds, tell the user it is invalid or expired.
 setTimeout(() => {
   if (!ready) {
     $('status').textContent = 'This reset link is invalid or has expired. Go back to sign in and request a new one.';
@@ -17,6 +21,8 @@ setTimeout(() => {
   }
 }, 3000);
 
+// Saves the new password: checks both entries match, updates the account,
+// signs out and returns to the login page.
 $('resetForm').onsubmit = async e => {
   e.preventDefault();
   $('msg').textContent = ''; $('msg').className = '';

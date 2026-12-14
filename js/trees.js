@@ -1,8 +1,13 @@
+// Trees page (trees.html): lists, filters, adds, edits and deletes tree records
+// and shows the species details panel.
+
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let trees = [], editId = null, speciesById = {}, currentId = null, meId = null, isAdmin = false;
+// canEdit: decides whether this user gets the Edit and Delete buttons for a tree.
 const canEdit = t => isAdmin || t.recorded_by === meId; // only the owner or an admin sees Edit and Delete
 
+// Page start-up: requires a login, finds the user's role, then loads the dropdowns and the table.
 (async () => {
   const { data: { session } } = await db.auth.getSession();
   if (!session) { location.href = 'index.html'; return; }
@@ -17,6 +22,7 @@ const canEdit = t => isAdmin || t.recorded_by === meId; // only the owner or an 
 
 $('logout').onclick = async () => { await db.auth.signOut(); location.href = 'index.html'; };
 
+// loadLookups: fetches species and plots and fills the filter and form dropdowns.
 async function loadLookups() {
   const [sp, pl] = await Promise.all([
     db.from('species').select('*').order('common_name'),
@@ -29,6 +35,8 @@ async function loadLookups() {
 }
 
 let page = 0;
+// loadTrees: fetches one page of trees using the chosen filters and search text,
+// then draws the table and updates the pager.
 async function loadTrees() {
   const size = +$('pageSize').value;
   let q = db.from('trees').select('*, species!inner(common_name, origin), plots(name)', { count: 'exact' })
@@ -64,12 +72,14 @@ async function loadTrees() {
     : '<tr><td colspan="9" class="empty">No trees match. Add a tree or clear the filters.</td></tr>';
 }
 
+// resetPage: returns to page 1 and reloads whenever a filter or the search changes.
 const resetPage = () => { page = 0; loadTrees(); };
 ['fSpecies', 'fPlot', 'fHealth', 'fOrigin', 'pageSize'].forEach(id => $(id).onchange = resetPage);
 $('q').oninput = resetPage;
 $('prevBtn').onclick = () => { page--; loadTrees(); };
 $('nextBtn').onclick = () => { page++; loadTrees(); };
 
+// openForm: opens the dialog, blank for a new tree or filled in when editing tree t.
 function openForm(t) {
   editId = t ? t.id : null;
   $('dlgTitle').textContent = t ? 'Edit tree' : 'Add tree';
@@ -82,6 +92,7 @@ function openForm(t) {
 $('addBtn').onclick = () => openForm(null);
 $('cancelBtn').onclick = () => $('dlg').close();
 
+// Table clicks: one handler for the species name, Edit and Delete buttons.
 $('rows').onclick = async e => {
   const edit = e.target.dataset.edit, del = e.target.dataset.del, sp = e.target.dataset.sp;
   if (sp) showDetail(sp);
@@ -93,6 +104,7 @@ $('rows').onclick = async e => {
   }
 };
 
+// Save button: updates the tree being edited, or inserts a new one.
 $('treeForm').onsubmit = async e => {
   e.preventDefault();
   const row = {
@@ -112,6 +124,8 @@ $('treeForm').onsubmit = async e => {
 
 // ---- species details panel (photo + description) ----
 const wikiCache = {};
+// wikiInfo: gets a species summary and photo from Wikipedia by scientific name,
+// and caches the result so each species is requested only once.
 async function wikiInfo(sci) {
   if (!sci) return null;
   if (sci in wikiCache) return wikiCache[sci];
@@ -122,8 +136,11 @@ async function wikiInfo(sci) {
   return wikiCache[sci];
 }
 
+// noPhoto: shows a text placeholder where the photo would be.
 function noPhoto(text) { $('dPhoto').innerHTML = `<div class="ph">${text}</div>`; }
 
+// showDetail: opens the side panel for one species. The admin's description and image
+// are used first; Wikipedia fills in whatever is missing.
 async function showDetail(id) {
   const s = speciesById[id];
   if (!s) return;
@@ -153,6 +170,7 @@ async function showDetail(id) {
   }
 }
 
+// Close button: hides the panel and clears the highlighted rows.
 $('detailClose').onclick = () => {
   currentId = null;
   $('detail').hidden = true;

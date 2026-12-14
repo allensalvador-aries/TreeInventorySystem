@@ -1,4 +1,7 @@
+// Change history page (history.html): shows who added, edited or deleted what. Admins only.
+
 const $ = (id) => document.getElementById(id);
+// esc: makes text safe to insert into HTML, so saved data cannot run as code.
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -34,6 +37,7 @@ const ACTIONS = {
   DELETE: ["deleted", "diseased"],
 };
 
+// fmt: makes a stored value readable (IDs become names, long text is shortened).
 function fmt(k, v) {
   if (v === null || v === undefined || v === "") return "(empty)";
   if (k === "species_id") return names.species[v] || "#" + v;
@@ -42,6 +46,8 @@ function fmt(k, v) {
   return s.length > 80 ? s.slice(0, 80) + "..." : s;
 }
 
+// changes: builds the Details column. Edits show old and new values;
+// adds and deletes list the record's fields.
 function changes(r) {
   const o = r.old_data || {},
     n = r.new_data || {};
@@ -68,6 +74,7 @@ function changes(r) {
     .join("");
 }
 
+// label: names the record that was changed, for example a tree number or a plot name.
 function label(r) {
   const d = r.new_data || r.old_data || {};
   if (r.table_name === "trees")
@@ -76,6 +83,7 @@ function label(r) {
   return `Plot: ${esc(d.name)}`;
 }
 
+// load: fetches one page of the audit log with the chosen filters and draws the table.
 async function load() {
   const size = +$("pageSize").value;
   let q = db
@@ -117,6 +125,7 @@ async function load() {
     : '<tr><td colspan="5" class="empty">No changes recorded yet. Add, edit, or delete a tree to see it here.</td></tr>';
 }
 
+// reset: returns to page 1 and reloads when a filter or page size changes.
 const reset = () => {
   page = 0;
   load();
@@ -135,6 +144,7 @@ $("logout").onclick = async () => {
   location.href = "index.html";
 };
 
+// Page start-up: checks for an admin, loads species and plot names, then shows the history.
 (async () => {
   const {
     data: { session },

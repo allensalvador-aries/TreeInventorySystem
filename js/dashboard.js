@@ -1,10 +1,15 @@
+// Dashboard page (dashboard.html): summary cards, charts and the species range map.
+
 const $ = id => document.getElementById(id);
+// esc: makes text safe to insert into HTML, so saved data cannot run as code.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 Chart.defaults.font.family = "'Hanken Grotesk', system-ui, sans-serif";
 
 $('logout').onclick = async () => { await db.auth.signOut(); location.href = 'index.html'; };
 
 /* ---------- Charts and summary cards ---------- */
+// loadCharts: counts trees by species and health, fills the summary cards
+// and draws the bar and doughnut charts.
 async function loadCharts() {
   const { data, error } = await db.from('trees').select('health_status, species(common_name)');
   if (error) { $('err').textContent = 'Could not load data: ' + error.message; return; }
@@ -42,6 +47,7 @@ const REGIONS = {
   Palawan: { c: [9.9, 118.7], r: 170000 }, Visayas: { c: [11.0, 123.6], r: 170000 },
   Mindanao: { c: [7.8, 125.0], r: 190000 }
 };
+// regionsOf: turns a species' comma-separated regions text into known region names.
 const regionsOf = s => (s.regions || '').split(',')
   .map(x => Object.keys(REGIONS).find(k => k.toLowerCase() === x.trim().toLowerCase())).filter(Boolean);
 
@@ -50,6 +56,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 10, att
 const layer = L.layerGroup().addTo(map);
 let species = [], shown = [], lpage = 0;
 
+// renderList: draws one page of the species list shown beside the map.
 function renderList() {
   const size = +$('listSize').value;
   const pages = Math.max(1, Math.ceil(shown.length / size));
@@ -63,6 +70,8 @@ function renderList() {
   $('lNext').disabled = lpage >= pages - 1;
 }
 
+// drawMap: applies the species and origin filters, draws a circle on each matching
+// region, then refreshes the list.
 function drawMap() {
   layer.clearLayers();
   const sp = $('mSpecies').value, og = $('mOrigin').value;
@@ -80,6 +89,7 @@ function drawMap() {
   renderList();
 }
 
+// loadMap: fetches the species, sets up the map filters and pager, and draws the map.
 async function loadMap() {
   const { data, error } = await db.from('species').select('id, common_name, scientific_name, origin, regions').order('common_name');
   if (error) { $('mapErr').textContent = 'Could not load species: ' + error.message + ' (Did you run species-origin-and-regions.sql?)'; return; }
@@ -92,6 +102,7 @@ async function loadMap() {
   drawMap();
 }
 
+// Page start-up: requires a login, then loads the charts and the map.
 (async () => {
   const { data: { session } } = await db.auth.getSession();
   if (!session) { location.href = 'index.html'; return; }
