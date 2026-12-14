@@ -135,7 +135,7 @@ body.auth {
       rgba(6, 20, 13, 0.72) 45%,
       rgba(6, 20, 13, 0.3) 100%
     ),
-    url("../img/login-bg.jpg") center bottom/cover no-repeat,
+    
     #0b1f15;
 }
 .hero {
